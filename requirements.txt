@@ -1,3 +1,4 @@
+certifi==2026.2.25     # CA bundle for Python SSL verification
 duckdb==1.4.4        # DuckDB in-process database
 ipykernel==7.2.0     # IPython Kernel for Jupyter
 jupyter==1.1.1       # Jupyter metapackage. Install all the ...
@@ -8,3 +9,4 @@ pyarrow==23.0.1      # Python library for Apache Arrow
 pytest==8.4.0        # Test runner for unit/integration tests
 pydantic==2.12.5
 rich==14.3.3
+-e .

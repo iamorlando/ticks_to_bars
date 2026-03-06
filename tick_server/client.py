@@ -7,10 +7,12 @@ import glob
 import json
 import os
 from pathlib import Path
+import ssl
 from typing import Protocol
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+import certifi
 import duckdb
 import pyarrow as pa
 
@@ -412,6 +414,7 @@ class SnowflakeHttpQueryClient(TickClientBase):
         self._base_url = base_url.rstrip("/")
         self._token = token
         self._timeout_seconds = timeout_seconds
+        self._ssl_context = ssl.create_default_context(cafile=certifi.where())
 
     @classmethod
     def from_env(cls) -> SnowflakeHttpQueryClient:
@@ -447,7 +450,11 @@ class SnowflakeHttpQueryClient(TickClientBase):
         )
 
         try:
-            with urlopen(request, timeout=self._timeout_seconds) as response:
+            with urlopen(
+                request,
+                timeout=self._timeout_seconds,
+                context=self._ssl_context,
+            ) as response:
                 raw = response.read().decode("utf-8")
         except HTTPError as exc:
             details = exc.read().decode("utf-8", errors="replace")
