@@ -1,0 +1,9 @@
+data/**/*.parquet
+.DS_Store
+WDC_tickbidask.txt
+__pycache__/**
+.venv/
+.vscode/
+data/
+**/__pycache__/**
+WDC_tickbidask.txt
