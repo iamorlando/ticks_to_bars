@@ -6,7 +6,8 @@ from tick_server.client import TickClient, BarQuery
 from tick_server.resampling import plot_bars
 ```
 
-The dataset consists of tick data available from [Kibot](https://www.kibot.com/) and is completely free. You can [download it here](https://api.kibot.com/?action=history&symbol=WDC&interval=tickbidask&bp=1&user=guest)
+The dataset consists of tick data available from [Kibot](https://www.kibot.com/) and is completely free. You can [download it here](https://api.kibot.com/?action=history&symbol=WDC&interval=tickbidask&bp=1&user=guest).
+
 
 # Tick Data Research Demo
 This demo allows you to use a simple API to build OHLCV bars from tick data. The API aggregates bars by `time`, `volume`, `tick`, and `dollar` values. You can specify the bar size (e.g. 1 minute, 500k volume, or $10M) and the API will return the corresponding bars.
@@ -28,17 +29,20 @@ client = TickClient.create()
 - If not then the provided snowflake api will be used.
 - If API fails, the parquet files will be generated from the source dataset.
 - If the source data set isn't found, 🤯
+> [!Warning]
+> I have shut down the Snowflake server. To run the demo it is now necessary to download the data set from the link provided above.
 
 You can also set these env variables
 |var|default|
 |--|-|
 |TICK_SOURCE_CSV|WDC_tickbidask.txt|
 |TICK_PARQUET_ROOT|data/parquet_cache|
-|SNOWFLAKE_QUERY_API_BASE_URL|https://y02u8yy3ol.execute-api.us-east-1.amazonaws.com/|
+| ~~SNOWFLAKE_QUERY_API_BASE_URL~~ | https://y02u8yy3ol.execute-api.us-east-1.amazonaws.com |
 
 <br/>
 
-> For your convenience the API requires no authentication. It is however severely rate limited.
+>[!Info]
+> ~~For your convenience the API requires no authentication. It is however severely rate limited.~~
 
 
 
